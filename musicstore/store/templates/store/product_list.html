@@ -1,0 +1,73 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">
+        {% if current_category %}{{ current_category.name }}{% else %}All Instruments{% endif %}
+    </h1>
+    
+    <form method="GET" action="{% url 'product_list' %}" class="search-form">
+        <input type="text" name="q" placeholder="Search instruments..." value="{{ search_query|default:'' }}" class="form-input search-input">
+        <button type="submit" class="btn">Search</button>
+        {% if search_query %}
+            <a href="{% url 'product_list' %}" class="btn btn-secondary clear-search-link">Clear Search</a>
+        {% endif %}
+    </form>
+
+
+    <div class="row-layout">
+        <div class="sidebar category-sidebar">
+            <h3>Categories</h3>
+            <ul class="category-list">
+                <li><a href="{% url 'product_list' %}">All ({{ products.count }})</a></li>
+                {% for category in categories %}
+                    <li>
+                        <a href="{% url 'product_list_by_category' category.slug %}"
+                           class="{% if category == current_category %}active-category{% endif %}"
+                           >
+                           {{ category.name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="content-area">
+            <div class="product-grid">
+                {% for product in products %}
+                    <div class="product-card">
+                        
+                        <div class="product-image-container">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                            {% else %}
+                                <img src="{% static 'img/product_default.jpg' %}" alt="Placeholder" class="product-img">
+                            {% endif %}
+                        </div>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-category">{{ product.category.name }}</p>
+                        <h4 class="product-price">${{ product.price }}</h4>
+                        
+                        {% if product.stock > 0 %}
+                             <div class="product-actions">
+                                 <a href="{% url 'product_detail' product.pk %}" class="btn btn-sm">View Details</a> 
+                                 
+                                 <form method="POST" action="{% url 'add_to_cart' product.pk %}" style="display: inline;">
+                                     {% csrf_token %}
+                                     <input type="hidden" name="quantity" value="1">
+                                     <button type="submit" class="btn btn-success btn-sm add-to-cart-btn">Add to Cart</button>
+                                 </form>
+                             </div>
+                        {% else %}
+                             <p class="text-danger">Out of Stock</p>
+                        {% endif %}
+                    </div>
+                {% empty %}
+                    <p class="alert alert-info">No products match your criteria.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

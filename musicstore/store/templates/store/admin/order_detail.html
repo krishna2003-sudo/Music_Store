@@ -1,0 +1,50 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}Order #{{ order.id }} Detail{% endblock %}
+
+{% block content %}
+    <a href="{% url 'admin_order_list' %}">&laquo; Back to Orders</a>
+    <h1>Order #{{ order.id }}</h1>
+
+    <div style="display: flex; gap: 40px;">
+        <div style="flex: 1;">
+            <h2>Customer & Shipping Info</h2>
+            <p><strong>Name:</strong> {{ order.full_name }}</p>
+            <p><strong>Email:</strong> {{ order.email }}</p>
+            <p><strong>Address:</strong> {{ order.address }}, {{ order.city }}, {{ order.zip_code }}</p>
+            <p><strong>Order Date:</strong> {{ order.created_at|date:"M d, Y H:i" }}</p>
+
+            <h2>Status Update</h2>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+
+        <div style="flex: 2;">
+            <h2>Order Items (Total: ${{ order.get_total_cost }})</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price at Purchase</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>${{ item.price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>${{ item.get_cost }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <h3 style="text-align: right;">Grand Total: ${{ order.get_total_cost }}</h3>
+        </div>
+    </div>
+{% endblock %}

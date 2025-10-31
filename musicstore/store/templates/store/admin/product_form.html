@@ -1,0 +1,22 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Save Instrument</button>
+        <a href="{% url 'admin_product_list' %}">Cancel</a>
+    </form>
+
+    {% if form.instance.image %}
+        <p>Current Image:</p>
+        <img src="{{ form.instance.image.url }}" alt="{{ form.instance.name }}" style="max-width: 150px; height: auto;">
+    {% endif %}
+
+{% endblock %}

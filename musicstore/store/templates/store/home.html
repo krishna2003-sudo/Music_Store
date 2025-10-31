@@ -1,0 +1,70 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Home - Music Store{% endblock %}
+
+{% block content %}
+    
+    <div class="hero-section">
+        <h1>Welcome to the Music Store!</h1>
+        <p class="lead-text">Find your next Acoustic, Electric, or Orchestral masterpiece.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary btn-large">Shop Instruments Now</a>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2 class="section-title">Shop By Category</h2>
+    <div class="category-grid">
+    {% for category in categories %}
+        <div class="category-card">
+            <a href="{% url 'product_list_by_category' category.slug %}">
+                
+                <div class="product-image-container"> 
+                    <img src="{% static 'img/category_placeholder.jpg' %}" 
+                         alt="{{ category.name }}" 
+                         class="category-img product-img">
+                </div>
+                
+                <h3 class="category-title">{{ category.name }}</h3>
+                <span class="category-link">View Collection &raquo;</span>
+            </a>
+        </div>
+    {% empty %}
+        <p>No categories available.</p>
+    {% endfor %}
+</div>
+    <hr class="section-divider">
+
+    <h2 class="section-title">✨ Featured Instruments</h2>
+    <div class="product-grid">
+        {% for product in featured_products %}
+            <div class="product-card">
+                
+                <div class="product-image-container">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                    {% else %}
+                        <img src="{% static 'img/product_default.jpg' %}" alt="Placeholder" class="product-img">
+                    {% endif %}
+                </div>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-price"><strong>${{ product.price }}</strong></p>
+                
+                <div class="product-actions">
+                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-sm">View Details</a>
+                    <form method="POST" action="{% url 'add_to_cart' product.pk %}" style="display: inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn btn-success btn-sm">Add</button>
+                    </form>
+                </div>
+            </div>
+        {% empty %}
+             <p>No featured products available right now.</p>
+        {% endfor %}
+    </div>
+
+    <div class="text-center-link">
+        <a href="{% url 'product_list' %}" class="btn btn-secondary">Browse All Instruments &raquo;</a>
+    </div>
+{% endblock %}

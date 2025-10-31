@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Store | {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="{% url 'home' %}">🎸 **Music Store**</a>
+            </div>
+            <nav class="main-nav">
+                <a href="{% url 'product_list' %}">Shop All</a>
+                <a href="#">Categories</a>
+                <a href="{% url 'cart_view' %}" class="cart-link">🛒 Cart</a>
+
+                <div class="auth-links">
+                    {% if user.is_authenticated %}
+                        <span>Hello, {{ user.username }} |</span>
+                        <a href="{% url 'logout' %}" class="btn-secondary">Logout</a>
+                        {% if user.is_staff %}
+                            <a href="{% url 'admin_dashboard' %}" class="btn-admin">Admin</a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'login' %}">Login</a>
+                        <a href="{% url 'signup' %}">Signup</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        {% if messages %}
+            <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            &copy; 2025 Music Store 
+        </div>
+    </footer>
+</body>
+</html>

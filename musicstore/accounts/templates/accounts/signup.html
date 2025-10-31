@@ -1,0 +1,55 @@
+{% extends "store/base.html" %}
+
+{% block title %}Customer Login{% endblock %}
+
+{% block content %}
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1 class="auth-title">Customer Login</h1>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="alert alert-{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="text-danger small-text">{{ field.errors }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                
+                <button type="submit" class="btn btn-primary btn-full-width">Log In</button>
+            </form>
+            
+            <p class="auth-footer-link">
+                Don't have an account? <a href="{% url 'signup' %}">Sign Up Here</a>
+            </p>
+        </div>
+    </div>
+{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Signup</title>
+</head>
+<body>
+   <a href="{% url 'home' %}">&laquo; Back to Home</a>
+    <h1>Create an Account</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }} <button type="submit">Sign Up</button>
+    </form>
+    
+    <p>Already have an account? <a href="{% url 'login' %}">Log In</a></p>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}Delete {{ product.name }}{% endblock %}
+
+{% block content %}
+    <h1>Confirm Deletion</h1>
+    
+    <p>Are you sure you want to permanently delete the instrument: <strong>"{{ product.name }}"</strong>?</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background-color: red; color: white; padding: 10px;">Yes, Delete It</button>
+        <a href="{% url 'admin_product_list' %}">Cancel</a>
+    </form>
+{% endblock %}

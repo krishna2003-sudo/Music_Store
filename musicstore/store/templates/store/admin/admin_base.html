@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | {% block title %}{% endblock %}</title>
+    <style>
+        /* Minimal inline styling for readability */
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        header { background: #333; color: white; padding: 10px 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; }
+        .content { padding: 20px; }
+        .message.success { color: green; font-weight: bold; }
+        .message.error { color: red; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    
+    <header>
+    <nav>
+        <div>
+            <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+            <a href="{% url 'admin_product_list' %}">Products</a>
+            <a href="{% url 'admin_category_list' %}">Categories</a>
+            <a href="{% url 'admin_order_list' %}">Orders</a> </div>
+        </nav>
+</header>
+
+    <div class="content">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

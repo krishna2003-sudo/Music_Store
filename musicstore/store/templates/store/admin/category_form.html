@@ -1,0 +1,16 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Save Category</button>
+        <a href="{% url 'admin_category_list' %}">Cancel</a>
+    </form>
+{% endblock %}

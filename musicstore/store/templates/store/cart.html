@@ -1,0 +1,56 @@
+{% extends "store/base.html" %}
+
+{% block title %}Your Shopping Cart{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Your Shopping Cart</h1>
+    
+    {% if cart_items %}
+        <table class="data-table cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td><a href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a></td>
+                    <td>${{ item.product.price }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'update_cart_quantity' item.product.pk %}" class="quantity-form">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-input quantity-input">
+                            <button type="submit" class="btn btn-sm btn-secondary">Update</button>
+                        </form>
+                    </td>
+                    <td>${{ item.subtotal }}</td>
+                    <td>
+                        <a href="{% url 'remove_from_cart' item.product.pk %}" class="btn btn-danger btn-sm">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="cart-total-row">
+                    <td colspan="3" class="text-right">Grand Total:</td>
+                    <td class="total-price-cell">${{ total_price }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+        
+        <div class="cart-actions-footer">
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">&laquo; Continue Shopping</a>
+            <a href="{% url 'checkout' %}" class="btn btn-primary btn-checkout">Proceed to Checkout &raquo;</a>
+        </div>
+        
+    {% else %}
+        <p class="alert alert-info">Your cart is empty. <a href="{% url 'product_list' %}">Start shopping now!</a></p>
+    {% endif %}
+
+{% endblock %}

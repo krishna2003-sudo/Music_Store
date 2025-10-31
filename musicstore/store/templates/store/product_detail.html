@@ -1,0 +1,42 @@
+{% extends "store/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'product_list' %}">&laquo; Back to Shop</a>
+    
+    <div style="display: flex; gap: 40px; margin-top: 20px;">
+        <div style="flex: 1;">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 100%; border: 1px solid #ddd;">
+            {% else %}
+                [Large Image of a Musical Instrument Placeholder]
+            {% endif %}
+        </div>
+        
+        <div style="flex: 2;">
+            <h1>{{ product.name }}</h1>
+            <p><strong>Category:</strong> <a href="{% url 'product_list_by_category' product.category.slug %}">{{ product.category.name }}</a></p>
+            
+            <h2 style="color: #c00;">${{ product.price }}</h2>
+
+            {% if product.stock > 0 %}
+                <p style="color: green;">In Stock ({{ product.stock }} available)</p>
+                
+                <form method="POST" action="#" style="margin-top: 20px;">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="padding: 10px; width: 60px;">
+                    <button type="submit" style="background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+                        Add to Cart
+                    </button>
+                </form>
+
+            {% else %}
+                <p style="color: red; font-weight: bold;">Currently Out of Stock</p>
+            {% endif %}
+
+            <h3 style="margin-top: 30px;">Description</h3>
+            <p>{{ product.description|linebreaksbr }}</p>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}Dashboard Home{% endblock %}
+
+{% block content %}
+    <h1>Admin Dashboard Overview</h1>
+    <p>This is where you manage the entire store.</p>
+
+    <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+        <div style="border: 1px solid #ccc; padding: 15px;">
+            <h3>Total Instruments</h3>
+            <p style="font-size: 2em;">{{ total_products }}</p>
+            <p><a href="{% url 'admin_product_list' %}">Manage Products &raquo;</a></p>
+        </div>
+        <div style="border: 1px solid #ccc; padding: 15px;">
+            <h3>Total Orders</h3>
+            <p style="font-size: 2em;">{{ total_orders }}</p>
+            <p><a href="#">Manage Orders &raquo;</a></p> </div>
+    </div>
+
+    <h2>Recent Orders</h2>
+    {% if recent_orders %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer (Email)</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.email }}</td>
+                    <td>{{ order.created_at|date:"M d, Y" }}</td>
+                    <td><strong style="color: {% if order.status == 'Delivered' %}green{% elif order.status == 'Pending' %}orange{% else %}blue{% endif %};">{{ order.status }}</strong></td>
+                    <td>${{ order.get_total_cost }}</td>
+                    <td><a href="#">View Details</a></td> </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No recent orders found.</p>
+    {% endif %}
+
+{% endblock %}

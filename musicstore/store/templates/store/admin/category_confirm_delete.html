@@ -1,0 +1,16 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}Delete {{ category.name }}{% endblock %}
+
+{% block content %}
+    <h1>Confirm Deletion</h1>
+    
+    <p>Are you sure you want to permanently delete the category: <strong>"{{ category.name }}"</strong>?</p>
+    <p style="color: red;">WARNING: This category may contain products.</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background-color: red; color: white; padding: 10px;">Yes, Delete It</button>
+        <a href="{% url 'admin_category_list' %}">Cancel</a>
+    </form>
+{% endblock %}

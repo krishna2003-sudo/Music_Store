@@ -1,0 +1,15 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}Delete Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+    <h1>Confirm Deletion</h1>
+    
+    <p>Are you sure you want to permanently delete Order #<strong>{{ order.id }}</strong> placed by <strong>{{ order.full_name }}</strong>?</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background-color: red; color: white; padding: 10px;">Yes, Delete Order</button>
+        <a href="{% url 'admin_order_list' %}">Cancel</a>
+    </form>
+{% endblock %}

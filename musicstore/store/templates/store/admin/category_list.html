@@ -1,0 +1,37 @@
+{% extends "store/admin/admin_base.html" %}
+
+{% block title %}Category List{% endblock %}
+
+{% block content %}
+    <h1>Category Management</h1>
+    <p><a href="{% url 'admin_category_create' %}">➕ Add New Category</a></p>
+
+    {% if categories %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.slug }}</td>
+                    <td>
+                        <a href="{% url 'admin_category_update' category.pk %}">Edit</a> |
+                        <a href="{% url 'admin_category_delete' category.pk %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No categories have been added yet.</p>
+    {% endif %}
+
+{% endblock %}
